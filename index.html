@@ -146,7 +146,7 @@
             <span class="new">2 299 грн</span>
           </div>
           <a class="btn" href="#order">ЗАМОВИТИ ЗА 2 299 ГРН</a>
-          <div class="under-btn">Передоплата або післяплата · Нова пошта / Укрпошта</div>
+          <div class="under-btn">Передоплата або післяплата · Нова пошта</div>
         </div>
         <div class="hero-photo"><img src="assets/tekhmann-box.jpg" alt="Шуруповерт Tekhmann TCD-12/2 BS Kit на упаковці"></div>
       </div>
@@ -289,7 +289,7 @@
             <h2>Забирай комплект Tekhmann за спеціальною ціною</h2>
             <p>Залиш контактні дані — узгодимо замовлення та спосіб доставки.</p>
             <div class="price-line"><span class="old">3 000 грн</span><span class="new">2 299 грн</span></div>
-            <div class="under-btn">Доставка Новою поштою або Укрпоштою</div>
+            <div class="under-btn">Доставка Новою поштою</div>
           </div>
           <form id="leadForm">
             <label for="fullname">Прізвище, ім’я та по батькові</label>
@@ -299,17 +299,12 @@
             <label for="delivery">Спосіб доставки</label>
             <select id="delivery" name="delivery" required>
               <option value="">Оберіть доставку</option>
-              <option value="nova">Нова пошта</option>
-              <option value="ukr">Укрпошта</option>
+              <option value="Нова пошта">Нова пошта</option>
             </select>
             <label for="city">Місто доставки</label>
             <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Введіть назву міста" required>
             <label for="branch">Номер відділення / поштомату</label>
             <input id="branch" name="branch" type="text" placeholder="Введіть номер відділення або поштомату" required>
-            <div id="postcodeField" class="conditional-field">
-              <label for="postcode">Поштовий індекс</label>
-              <input id="postcode" name="postcode" type="text" inputmode="numeric" placeholder="Введіть індекс">
-            </div>
             <label for="payment">Оплата</label>
             <select id="payment" name="payment" required>
               <option value="">Оберіть спосіб оплати</option>
@@ -321,11 +316,11 @@
               <span>Не дзвоніть мені — пишіть на Viber</span>
             </label>
             <button class="btn" type="submit">НАДІСЛАТИ ЗАМОВЛЕННЯ</button>
-            <p class="form-note">Натискаючи кнопку, ви погоджуєтеся на зв’язок щодо оформлення замовлення. Форма поки демонстраційна — приймання заявок ще не підключене.</p>
+            <p class="form-note">Після надсилання заявки ми зв’яжемося з вами для підтвердження замовлення.</p>
           </form>
         </div>
         <div class="shipping">
-          <div class="ship"><b>🚚 Доставка</b><span>Нова пошта та Укрпошта</span></div>
+          <div class="ship"><b>🚚 Доставка</b><span>Нова пошта</span></div>
           <div class="ship"><b>💳 Оплата</b><span>Онлайн карткою або післяплата при отриманні — після підключення платіжного сервісу</span></div>
           <div class="ship"><b>🛡️ Гарантія</b><span>12 місяців від магазину «Тритон»</span></div>
         </div>
@@ -343,7 +338,7 @@
           <details><summary>Чи є регулювання обертів і реверс?</summary><p>Так. Передбачено дві швидкості обертання — 0–400 та 0–1400 об/хв, а також перемикання напрямку обертання (реверс).</p></details>
           <details><summary>Який максимальний крутний момент?</summary><p>Максимальний крутний момент моделі — 30 Н·м. Також є 18 положень регулювання крутного моменту та окремий режим свердління.</p></details>
           <details><summary>Який діаметр патрона?</summary><p>Швидкозатискний патрон розрахований на оснащення діаметром від 0,8 до 10 мм.</p></details>
-          <details><summary>Як доставляєте та як можна оплатити?</summary><p>Доставка доступна Новою поштою або Укрпоштою. Спосіб оплати та можливість післяплати узгоджуються під час підтвердження замовлення. Онлайн-оплата карткою з'явиться після підключення платіжного сервісу.</p></details>
+          <details><summary>Як доставляєте та як можна оплатити?</summary><p>Доставка доступна Новою поштою. Спосіб оплати та можливість післяплати узгоджуються під час підтвердження замовлення. Онлайн-оплата карткою з'явиться після підключення платіжного сервісу.</p></details>
           <details><summary>Яка гарантія на шуруповерт?</summary><p>Магазин «Тритон» надає гарантію строком 12 місяців від дати покупки. Для звернення збережіть підтвердження покупки та комплектність товару й зв’яжіться з магазином.</p></details>
         </div>
       </div>
@@ -364,22 +359,46 @@
   <div class="sticky"><div class="sticky-inner"><div><div style="font-size:11px;color:#b8c4ce">Акційна ціна</div><div class="new">2 299 грн</div></div><a class="btn" href="#order">Замовити</a></div></div>
 
   <script>
-    // Демонстраційна поведінка форми. Перед запуском підключити сервіс приймання заявок.
-    const deliverySelect = document.getElementById('delivery');
-    const postcodeField = document.getElementById('postcodeField');
-    const postcodeInput = document.getElementById('postcode');
-    deliverySelect.addEventListener('change', function(){
-      const isUkrposhta = this.value === 'ukr';
-      postcodeField.classList.toggle('visible', isUkrposhta);
-      postcodeInput.required = isUkrposhta;
-      if (!isUkrposhta) postcodeInput.value = '';
-      document.getElementById('branch').placeholder = isUkrposhta
-        ? 'Номер відділення Укрпошти'
-        : 'Номер відділення або поштомату';
-    });
-    document.getElementById('leadForm').addEventListener('submit', function(e){
+    const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/k9eqjt8p888qjnbgyud9x8ix16ad1fbu";
+    const orderForm = document.getElementById('leadForm');
+
+    orderForm.addEventListener('submit', async function(e) {
       e.preventDefault();
-      alert('Форма ще не підключена до приймання заявок. Це демонстраційний перегляд.');
+      if (!orderForm.reportValidity()) return;
+
+      const submitButton = orderForm.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = 'НАДСИЛАЄМО...';
+
+      const formData = new FormData(orderForm);
+      const payload = new URLSearchParams();
+      payload.append('fullname', (formData.get('fullname') || '').toString().trim());
+      payload.append('phone', (formData.get('phone') || '').toString().trim());
+      payload.append('delivery', 'Нова пошта');
+      payload.append('city', (formData.get('city') || '').toString().trim());
+      payload.append('branch', (formData.get('branch') || '').toString().trim());
+      payload.append('payment', (formData.get('payment') || '').toString().trim());
+      payload.append('contact_method', formData.get('contact_method') ? 'Viber — не телефонувати' : 'Телефонний дзвінок');
+      payload.append('product', 'Акумуляторний дриль-шуруповерт Tekhmann TCD-12/2 BS Kit');
+      payload.append('price', '2299 грн');
+      payload.append('source', 'Сайт магазину Тритон');
+
+      try {
+        await fetch(MAKE_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: payload.toString()
+        });
+        orderForm.reset();
+        alert('Дякуємо! Вашу заявку відправлено. Очікуйте на зв’язок для підтвердження замовлення.');
+      } catch (error) {
+        alert('Не вдалося відправити заявку. Перевірте підключення до інтернету та спробуйте ще раз.');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
     });
   </script>
 </body>
