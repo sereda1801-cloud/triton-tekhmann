@@ -336,7 +336,8 @@ src="https://www.facebook.com/tr?id=1689702609372590&ev=PageView&noscript=1"
               <span>Не дзвоніть мені — пишіть на Viber</span>
             </label>
             <button class="btn" type="submit">НАДІСЛАТИ ЗАМОВЛЕННЯ</button>
-            <p class="form-note">Натискаючи кнопку, ви погоджуєтеся на зв’язок щодо оформлення замовлення. Форма поки демонстраційна — приймання заявок ще не підключене.</p>
+            <p class="form-note">Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних для оформлення замовлення. Після надсилання менеджер зв’яжеться з вами для підтвердження.</p>
+            <p id="formStatus" role="status" aria-live="polite" style="font-size:13px;margin:10px 0 0;color:#52616d"></p>
           </form>
         </div>
         <div class="shipping">
@@ -392,9 +393,53 @@ src="https://www.facebook.com/tr?id=1689702609372590&ev=PageView&noscript=1"
         ? 'Номер відділення Укрпошти'
         : 'Номер відділення або поштомату';
     });
-    document.getElementById('leadForm').addEventListener('submit', function(e){
+    const WEBHOOK_URL = 'https://hook.eu1.make.com/k9eqjt8p888qjnbgyud9x8ix16ad1fbu';
+    document.getElementById('leadForm').addEventListener('submit', async function(e){
       e.preventDefault();
-      alert('Форма ще не підключена до приймання заявок. Це демонстраційний перегляд.');
+      const form = this;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const status = document.getElementById('formStatus');
+      const data = new FormData(form);
+      const deliveryLabel = data.get('delivery') === 'ukr' ? 'Укрпошта' : 'Нова пошта';
+      const payload = new URLSearchParams({
+        fullname: String(data.get('fullname') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        delivery: deliveryLabel,
+        city: String(data.get('city') || '').trim(),
+        branch: String(data.get('branch') || '').trim(),
+        postcode: String(data.get('postcode') || '').trim(),
+        payment: String(data.get('payment') || ''),
+        contact_method: data.get('contact_method') ? 'Viber — не телефонувати' : 'Телефонний дзвінок',
+        product: 'Акумуляторна дриль-шуруповерт Tekhmann TCD-12/2 BS Kit',
+        price: '2299 грн',
+        source: 'Сайт Тритон — tritonua.com.ua',
+        quantity: '1'
+      });
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'НАДСИЛАЄМО...';
+      status.textContent = 'Надсилаємо ваше замовлення…';
+      status.style.color = '#52616d';
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+        form.reset();
+        postcodeField.classList.remove('visible');
+        postcodeInput.required = false;
+        document.getElementById('branch').placeholder = 'Введіть номер відділення або поштомату';
+        status.textContent = 'Дякуємо! Дані замовлення відправлено. Очікуйте на дзвінок менеджера для підтвердження.';
+        status.style.color = '#187a43';
+      } catch (error) {
+        status.textContent = 'Не вдалося надіслати заявку. Перевірте інтернет і спробуйте ще раз або зателефонуйте нам: 097 756 96 79.';
+        status.style.color = '#b42318';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'НАДІСЛАТИ ЗАМОВЛЕННЯ';
+      }
     });
   </script>
 </body>
