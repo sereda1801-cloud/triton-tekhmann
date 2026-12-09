@@ -408,6 +408,9 @@ src="https://www.facebook.com/tr?id=1689702609372590&ev=PageView&noscript=1"
           mode: 'no-cors',
           body: payload
         });
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead');
+        }
         form.reset();
         status.textContent = 'Дякуємо! Дані замовлення відправлено. Очікуйте на зв’язок менеджера для підтвердження.';
         status.style.color = '#187a43';
