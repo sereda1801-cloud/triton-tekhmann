@@ -383,13 +383,17 @@ src="https://www.facebook.com/tr?id=1689702609372590&ev=PageView&noscript=1"
       const status = document.getElementById('formStatus');
       const data = new FormData(form);
       const deliveryLabel = 'Нова пошта';
+      const paymentValue = String(data.get('payment') || '');
+      const paymentLabel = paymentValue === 'cod_nova_poshta'
+        ? 'Оплата при отриманні (накладений платіж Новою поштою)'
+        : paymentValue === 'full_payment' ? 'Повна оплата' : paymentValue;
       const payload = new URLSearchParams({
         fullname: String(data.get('fullname') || '').trim(),
         phone: String(data.get('phone') || '').trim(),
         delivery: deliveryLabel,
         city: String(data.get('city') || '').trim(),
         branch: String(data.get('branch') || '').trim(),
-        payment: String(data.get('payment') || ''),
+        payment: paymentLabel,
         contact_method: data.get('contact_method') ? 'Viber — не телефонувати' : 'Телефонний дзвінок',
         product: 'Акумуляторна дриль-шуруповерт Tekhmann TCD-12/2 BS Kit',
         price: '2299 грн',
